@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- defino la codificación UTF-8 para garantizar la correcta representación de caracteres -->
+  <meta charset="UTF-8">
+  <!-- Configuro el viewport para asegurar la correcta adaptación en dispositivos móviles -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- título que aparecerá en la pestaña del navegador -->
+  <title>Neural & Canvas — Festival de Arte Generativo 2026</title>
+  <!-- enlace de la hoja de estilos -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Cabecera global del sitio. La reutilizo en las 4 páginas -->
+  <header class="cabecera">
+    <!-- Uso un checkbox oculto para gestionar el menú responsive mediante CS -->
+    <input type="checkbox" id="abrir-menu" aria-hidden="true">
+    <nav class="nav-cabecera" aria-label="Navegación principal">
+      <a href="index.html" class="logo">&lt;Neural &amp; Canvas&gt;</a>
+      <!-- Hamburguesa: al principio era un <button>, pero perdía la sincronía con el checkbox al pulsar dos veces seguidas. Pasarlo a <label for> lo arregló y además mejora la accesibilidad -->
+      
+<label for="abrir-menu" class="boton-menu">
+  ☰ <span class="sr-only">Abrir menú</span>
+</label>
+
+      <!-- lista desordenada para mostrar el menú con las otras páginas -->
+      <ul class="menu-nav">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="sobre.html">Sobre el festival</a></li>
+        <li><a href="exposicion.html" class="activo">Galería interactiva</a></li>
+        <li><a href="comunidad.html">Comunidad</a></li>
+      </ul>
+    </nav>
+  </header>
+
+
+<!-- clase para agrupar el contenido -->
+<main class="pagina-galeria">
+
+  <!-- título principal -->
+  <h1 class="titulo-pagina">Galería interactiva</h1>
+
+  <!-- contenedor general -->
+  <div class="contenedor-galeria">
+
+    <!-- separa la imagen del panel de controles -->
+    <div class="imagen-galeria-wrap">
+
+      <div class="marco-imagen">
+
+        <img 
+          src="img/obra1.jpg" 
+          alt="Fractal Flow, obra generativa de Daniel Martínez"
+          id="obra-imagen">
+      </div>
+
+      <!-- nombre del título y autor -->
+      <p class="pie-imagen">Fractal Flow — Daniel Martínez</p>
+    </div>
+
+    <!-- capa para agrupar los inputs usar reset -->
+    <form class="panel-controles" aria-label="Controles de modificación de la obra">
+
+      <!-- cada grupo controla una propiedad visual distinta. Cpomo no se podía hacer uso de javascript, usé css para editar el estado de los controles -->
+      <div class="control-grupo">
+
+        <!-- nombre del parámetro a modificar -->
+        <span class="etiqueta-grupo">Zoom</span>
+
+        <div class="selector-segmentado">
+
+          <!-- defino el estado inicial por defecto -->
+          <input type="radio" name="ctrl-zoom" id="zoom-100" checked>
+          <label for="zoom-100">100%</label>
+
+          <input type="radio" name="ctrl-zoom" id="zoom-125">
+          <label for="zoom-125">125%</label>
+
+          <input type="radio" name="ctrl-zoom" id="zoom-150">
+          <label for="zoom-150">150%</label>
+        </div>
+      </div>
+
+      <!-- Probablemente controlado con filter: blur() en CSS -->
+      <div class="control-grupo">
+        <span class="etiqueta-grupo">Desenfoque</span>
+
+        <div class="selector-segmentado">
+          <input type="radio" name="ctrl-blur" id="blur-0" checked>
+          <label for="blur-0">Ninguno</label>
+
+          <input type="radio" name="ctrl-blur" id="blur-suave">
+          <label for="blur-suave">Suave</label>
+
+          <input type="radio" name="ctrl-blur" id="blur-fuerte">
+          <label for="blur-fuerte">Fuerte</label>
+        </div>
+      </div>
+
+      <!-- brillito -->
+      <div class="control-grupo">
+        <span class="etiqueta-grupo">Brillo</span>
+
+        <div class="selector-segmentado">
+          <input type="radio" name="ctrl-brillo" id="brillo-bajo">
+          <label for="brillo-bajo">Bajo</label>
+
+          <input type="radio" name="ctrl-brillo" id="brillo-normal" checked>
+          <label for="brillo-normal">Normal</label>
+
+          <input type="radio" name="ctrl-brillo" id="brillo-alto">
+          <label for="brillo-alto">Alto</label>
+        </div>
+      </div>
+
+      <div class="control-grupo">
+        <span class="etiqueta-grupo">Contraste</span>
+
+        <div class="selector-segmentado">
+          <input type="radio" name="ctrl-contraste" id="contra-bajo">
+          <label for="contra-bajo">Bajo</label>
+
+          <input type="radio" name="ctrl-contraste" id="contra-normal" checked>
+          <label for="contra-normal">Normal</label>
+
+          <input type="radio" name="ctrl-contraste" id="contra-alto">
+          <label for="contra-alto">Alto</label>
+        </div>
+      </div>
+
+      <div class="control-grupo">
+        <span class="etiqueta-grupo">Saturación</span>
+
+        <div class="selector-segmentado">
+          <input type="radio" name="ctrl-saturacion" id="sat-mono">
+          <label for="sat-mono">Mono</label>
+
+          <input type="radio" name="ctrl-saturacion" id="sat-normal" checked>
+          <label for="sat-normal">Normal</label>
+
+          <input type="radio" name="ctrl-saturacion" id="sat-vivido">
+          <label for="sat-vivido">Vívido</label>
+        </div>
+      </div>
+
+      <!-- restaurar a su estado inicial -->
+      <button class="boton-reset" type="reset">
+        ↺ Restablecer valores
+      </button>
+
+    </form>
+
+  </div>
+
+</main>
+
+<!-- Pie de página que es igual en todoas, lo dejo simple porque el footer no era foco del prototipo -->
+
+<footer class="pie-pagina">
+  <p>© 2026 Neural & Canvas</p>
+</footer>
+
+</body>
+</html>

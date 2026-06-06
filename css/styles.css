@@ -1,0 +1,786 @@
+/*Importo las tipografías*/
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap');
+
+/* reset general */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* todos los colores principales, los he centralizado aquí en código hexadecimal */
+:root {
+  --color-morado: #6155FF;
+  --color-morado-claro: #8B7FFF;
+  --color-fondo: #000014;
+  --color-texto: #ffffff;
+  --color-texto-gris: rgba(255, 255, 255, 0.65);
+}
+
+body {
+  font-family: 'Syne', sans-serif;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+/* Fondo fijo para evitar repeticiones y saltos con el scroll */
+
+  background-image: url('../img/fondo-galaxia.jpg');
+  background-size: cover;
+  background-position: center center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+.cabecera {
+  position: sticky; /* necesitaba que el menú persiguiera al usuario, fixed me rompía la estructura, con sticky va perfecto */
+
+  top: 0;
+  z-index: 100; /* le pongo un z-index alto porque si no las imágenes de las secciones se superponían al hacer scroll */
+
+  padding: 1rem 2rem;
+  background-color: rgba(0, 0, 20, 0.80);
+  border-bottom: 1px solid rgba(97, 85, 255, 0.20);
+}
+
+
+/* ttras buscar en foros, supe que que el efecto blur no funciona en todos los navegadores, así que añadí esta regla de soporte para asegurar que si el navegador lo acepta */
+@supports (backdrop-filter: blur(10px)) {
+  .cabecera {
+    backdrop-filter: blur(10px);
+  }
+}
+
+.nav-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto; /* Para que la barra de navegación se quede centrada en pantallas gigantes */
+
+}
+
+.logo {
+  font-family: 'Space Mono', monospace;
+  color: var(--color-morado-claro);
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+
+#abrir-menu {
+  display: none; /* oculto el checkbox en la versión de escritorio, solo sirve para la versión menú móvil */
+
+}
+
+.boton-menu {
+  display: none;
+  font-size: 1.5rem;
+  color: white;
+  cursor: pointer;
+  padding: 0.3rem;
+}
+
+.menu-nav {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+.menu-nav a {
+  color: var(--color-texto-gris);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: color 0.3s ease; /* transición suave para que el hover no sea tan brusco */
+}
+
+.menu-nav a:hover,
+.menu-nav a:focus-visible {
+  color: white;
+  outline: 2px solid var(--color-morado-claro);
+  outline-offset: 4px;
+}
+
+.menu-nav a.activo {
+  color: white;
+  font-weight: 700;
+  border-bottom: 2px solid var(--color-morado);
+  padding-bottom: 2px;
+}
+
+
+.boton-principal {
+  display: inline-block;
+  background-color: var(--color-morado);
+  color: white;
+  text-decoration: none;
+  padding: 0.6rem 1.4rem;
+  border-radius: 30px; /* Bordes totalmente redondeados */
+
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background-color 0.3s ease;
+}
+
+.boton-principal:hover {
+  background-color: var(--color-morado-claro);
+}
+
+.boton-borde {
+  display: inline-block;
+  background-color: transparent;
+  color: var(--color-morado-claro);
+  text-decoration: none;
+  padding: 0.6rem 1.4rem;
+  border-radius: 30px;
+  border: 1px solid var(--color-morado-claro);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background-color 0.3s ease;
+}
+
+.boton-borde:hover {
+  background-color: rgba(97, 85, 255, 0.15);
+}
+
+
+.hero-inicio {
+  min-height: 100vh;
+  display: flex;
+  align-items: center; /* Centrado vertical de todo el contenido de bienvenida */
+  justify-content: center; /* Centrado horizontal */
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.hero-inicio-contenido {
+  max-width: 680px;
+}
+
+.hero-inicio h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.hero-inicio p {
+  font-family: 'Space Mono', monospace;
+  font-size: 1rem;
+  color: var(--color-morado-claro);
+  margin-bottom: 2rem;
+}
+
+.grupo-botones {
+  display: flex;
+  gap: 1rem;
+  justify-content: center; 
+  flex-wrap: wrap;/* Si los botones no caben en pantallas pequeñas, saltan de línea sin romperse */
+}
+
+
+.seccion-artistas-galeria {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 5rem 2rem;
+  display: flex;
+  gap: 3rem;
+  align-items: flex-start; /* Para que si una columna es más larga, la otra no se estire de forma fea */
+}
+
+.columna-artistas {
+  flex: 1;
+}
+
+.columna-galeria {
+  flex: 1;
+}
+
+/* Línea estética divisoria entre las dos columnas principales */
+.separador {
+  width: 1px;
+  background-color: rgba(97, 85, 255, 0.30);
+  align-self: stretch;
+  min-height: 300px;
+}
+
+.titulo-seccion {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--color-morado);
+  display: inline-block;
+}
+
+.lista-artistas {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.tarjeta-artista {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background-color: rgba(0, 0, 20, 0.60);
+  border: 1px solid rgba(97, 85, 255, 0.20);
+  border-radius: 10px;
+  transition: border-color 0.3s ease;
+}
+
+.tarjeta-artista:hover {
+  border-color: rgba(97, 85, 255, 0.50);
+}
+
+.foto-artista {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+/* evitola deformación por aspecto de imagen en avatares circulares */
+  object-fit: cover;
+  border: 2px solid rgba(97, 85, 255, 0.40);
+}
+
+.nombre-artista {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.1rem;
+}
+
+.usuario-artista {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--color-morado-claro);
+}
+
+.galeria-home {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.galeria-home img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+  filter: brightness(0.85); /* Un pequeño filtro oscuro para que encaje mejor con la estética cyberpunk */
+  transition: filter 0.3s ease;
+}
+
+.galeria-home img:hover {
+  filter: brightness(1); /* Al pasar el ratón recupera todo el brillo */
+}
+
+
+/* Quería que la primera foto de la galería destacase sobre las demás ocupando las dos columnas */
+.galeria-home img:first-child {
+  grid-column: 1 / 3;
+  height: 200px;
+}
+
+
+.hero-mosaico {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr;
+  min-height: 100vh;
+  gap: 5px;
+  overflow: hidden;
+}
+
+.celda-imagen {
+  overflow: hidden; /* Evita que la imagen se salga de su celda cuando aplique efectos */
+}
+
+.celda-imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.50);
+  transition: filter 0.3s ease;
+}
+
+.celda-imagen img:hover {
+  filter: brightness(0.70);
+}
+
+
+/* Esta celda va justo en el centro del mosaico 3x3, por eso la fuerzo a la fila 2 y columna 2 */
+.celda-centro {
+  grid-column: 2;
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 20, 0.60);
+  border: 1px solid rgba(97, 85, 255, 0.30);
+  text-align: center;
+  padding: 1.5rem;
+}
+
+.celda-centro h1 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin-bottom: 0.8rem;
+}
+
+.celda-centro p {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.80rem;
+  color: var(--color-morado-claro);
+  line-height: 1.8;
+  margin-bottom: 1.2rem;
+}
+
+.contenido-festival {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 5rem 2rem;
+}
+
+.bloque-texto-imagen {
+  display: flex;
+  gap: 3rem;
+  align-items: center;
+  margin-bottom: 5rem;
+}
+
+
+/* Con esta clase consigo invertir el orden de texto e imagen de forma sencilla */
+.bloque-texto-imagen.invertido {
+  flex-direction: row-reverse;
+}
+
+.bloque-texto-imagen .texto {
+  flex: 1;
+}
+
+.bloque-texto-imagen .imagen {
+  flex: 1;
+}
+
+.bloque-texto-imagen h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+.bloque-texto-imagen p {
+  color: var(--color-texto-gris);
+  margin-bottom: 0.8rem;
+  font-size: 0.98rem;
+}
+
+.bloque-texto-imagen img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+  filter: brightness(0.80);
+}
+
+.lista-valores {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.item-valor {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.icono-valor {
+  color: var(--color-morado-claro);
+  font-size: 1.2rem;
+  flex-shrink: 0; /* Evita que el icono se comprima si el texto de al lado es muy largo */
+  margin-top: 0.1rem;
+}
+
+.item-valor h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+}
+
+.item-valor p {
+  color: var(--color-texto-gris);
+  font-size: 0.90rem;
+  margin: 0;
+}
+
+
+.pagina-galeria {
+  padding: 4rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.titulo-pagina {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+
+.contenedor-galeria {
+  display: flex;
+  gap: 2.5rem;
+  align-items: flex-start;
+  max-width: 960px;
+  width: 100%;
+  background-color: rgba(0, 0, 20, 0.60);
+  border: 1px solid rgba(97, 85, 255, 0.25);
+  border-radius: 12px;
+  padding: 2rem;
+
+  /* quizá una de las cosas que más me han costado; declaro las variables CSS que cambiarán dinámicamente según lo que pulse el usuario. Por defecto el estado es el original de la foto. */
+
+  --zoom: 1;
+  --blur: 0px;
+  --brightness: 100%;
+  --contrast: 100%;
+  --saturate: 100%;
+}
+
+/* Contenedor y Máscara de la Imagen para evitar desbordes con Zoom */
+.imagen-galeria-wrap {
+  flex: 1;
+}
+
+.marco-imagen {
+  width: 100%;
+  overflow: hidden; /* sin esto, al meterle zoom a la imagen se desbordaba de la tarjeta y rompía la web. */
+  border-radius: 8px;
+  border: 1px solid rgba(97, 85, 255, 0.30);
+}
+
+.imagen-galeria-wrap img {
+  width: 100%;
+  display: block;
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), filter 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  
+  /* aplica todas las propiedades CSS reactivas que controlo desde abajo */
+  transform: scale(var(--zoom));
+  filter: blur(var(--blur)) brightness(var(--brightness)) contrast(var(--contrast)) saturate(var(--saturate));
+}
+
+.pie-imagen {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--color-morado-claro);
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+.panel-controles {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.control-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.etiqueta-grupo {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--color-texto-gris);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.selector-segmentado {
+  display: flex;
+  background-color: rgba(0, 0, 10, 0.50);
+  border: 1px solid rgba(97, 85, 255, 0.20);
+  border-radius: 8px;
+  padding: 3px;
+  width: 100%;
+}
+
+/* Control visual del estado activo mediante selector de hermano adyacente (+) */
+.selector-segmentado input[type="radio"] {
+  display: none; /* oculto el radio button feo por defecto para fabricar mi propio botón segmentado */
+}
+
+.selector-segmentado label {
+  flex: 1;
+  text-align: center;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  padding: 0.5rem 0.2rem;
+  color: var(--color-texto-gris);
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.selector-segmentado input[type="radio"]:checked + label {
+  background-color: var(--color-morado);
+  color: white;
+  font-weight: 700;
+}
+
+.selector-segmentado label:hover {
+  color: white;
+}
+
+.selector-segmentado input[type="radio"]:focus-visible + label {
+  outline: 2px solid var(--color-morado-claro);
+  outline-offset: 2px;
+}
+
+.boton-reset {
+  background-color: transparent;
+  border: 1px solid rgba(97, 85, 255, 0.40);
+  color: var(--color-morado-claro);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.78rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 30px;
+  cursor: pointer;
+  width: fit-content;
+  align-self: flex-start;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  margin-top: 0.5rem;
+}
+
+.boton-reset:hover {
+  background-color: rgba(97, 85, 255, 0.15);
+  color: white;
+}
+
+.boton-reset:focus-visible {
+  outline: 2px solid var(--color-morado-claro);
+  outline-offset: 4px;
+}
+
+/* uso :has() ya que, si el contenedor de la galería detecta que un input con un ID específico está marcado, reescribe el valor de la variable CSS del componente hijo. Esto lo hago apra no tener que ponerme con javascript */
+
+/* Modificadores de zoom */
+.contenedor-galeria:has(#zoom-125:checked) { --zoom: 1.25; }
+.contenedor-galeria:has(#zoom-150:checked) { --zoom: 1.50; }
+
+/* Modificadorees de desenfoque */
+.contenedor-galeria:has(#blur-suave:checked) { --blur: 3px; }
+.contenedor-galeria:has(#blur-fuerte:checked) { --blur: 8px; }
+
+/* Modificadores de brillo */
+.contenedor-galeria:has(#brillo-bajo:checked) { --brightness: 50%; }
+.contenedor-galeria:has(#brillo-alto:checked) { --brightness: 150%; }
+
+/* Modificadores de contraste */
+.contenedor-galeria:has(#contra-bajo:checked) { --contrast: 50%; }
+.contenedor-galeria:has(#contra-alto:checked) { --contrast: 160%; }
+
+/* Modificadores de saturación */
+.contenedor-galeria:has(#sat-mono:checked) { --saturate: 0%; }
+.contenedor-galeria:has(#sat-vivido:checked) { --saturate: 200%; }
+
+
+
+.pagina-comunidad {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 5rem 2rem;
+}
+
+.titulo-comunidad {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+
+.tarjeta-miembro {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+  background-color: rgba(0, 0, 20, 0.60);
+  border: 1px solid rgba(97, 85, 255, 0.22);
+  border-radius: 12px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  transition: border-color 0.3s ease;
+}
+
+.tarjeta-miembro:hover {
+  border-color: rgba(97, 85, 255, 0.50);
+}
+
+.foto-miembro {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid rgba(97, 85, 255, 0.35);
+  flex-shrink: 0;
+}
+
+.info-miembro {
+  flex: 1;
+}
+
+.nombre-miembro {
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin-bottom: 0.2rem;
+}
+
+.rol-miembro {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--color-morado-claro);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+}
+
+.bloque-codigo {
+  background-color: rgba(0, 0, 10, 0.80);
+  border: 1px solid rgba(97, 85, 255, 0.20);
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  overflow-x: auto; /* si el código es muy largo en pantallas pequeñas, aparece una barra de scroll interna en lugar de romper la estructura de la página */
+}
+
+.bloque-codigo pre {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--color-texto-gris);
+  white-space: pre;
+  line-height: 1.7;
+}
+
+
+
+.pie-pagina {
+  text-align: center;
+  padding: 2rem;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--color-texto-gris);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+
+
+@media (max-width: 900px) {
+
+/* Menú responsive mediante conmutación de estado del checkbox */
+
+  .boton-menu {
+    display: block;
+  }
+
+  .menu-nav {
+    display: none;
+    flex-direction: column;
+    gap: 0.8rem;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: rgba(0, 0, 20, 0.97);
+    padding: 1.2rem 2rem;
+  }
+
+
+  /* cuando el checkbox transparente (#abrir-menu) está activo (:checked), uso el selector '~' para buscar el menú de navegación y forzar su visualización en flex.*/
+  #abrir-menu:checked ~ .nav-cabecera .menu-nav {
+    display: flex;
+  }
+
+  .hero-mosaico {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 200px auto 200px 200px;
+    min-height: auto;
+  }
+
+/* recoloco el texto del festival para que ocupe las dos columnas disponibles en esta resolución */
+  .celda-centro {
+    grid-column: 1 / 3;
+    grid-row: 2;
+  }
+
+/* convierto los diseños de dos columnas en diseños de una sola columna vertical para que se lean bien */
+  .bloque-texto-imagen {
+    flex-direction: column;
+  }
+
+  .bloque-texto-imagen.invertido {
+    flex-direction: column;
+  }
+
+  .seccion-artistas-galeria {
+    flex-direction: column;
+  }
+
+  .separador {
+    display: none; /* en una columna la línea vertical divisoria ya no tiene sentido */
+
+  }
+
+  .contenedor-galeria {
+    flex-direction: column;
+  }
+
+  .tarjeta-miembro {
+    flex-direction: column;
+  }
+
+  .foto-miembro {
+    width: 120px;
+    height: 120px;
+  }
+
+  .hero-inicio h1 {
+    font-size: 1.8rem;
+  }
+
+}
+
+
+@media (max-width: 600px) {
+
+/* reestructuración del grid del mosaico a flujo vertical de una columna */
+
+  .hero-mosaico {
+    grid-template-columns: 1fr;
+    grid-template-rows: 180px auto 160px 160px 160px;
+  }
+
+  .celda-centro {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .galeria-home {
+    grid-template-columns: 1fr;
+  }
+
+  .galeria-home img:first-child {
+    grid-column: 1;
+  }
+
+  .hero-inicio h1 {
+    font-size: 1.5rem; /* Ajuste del tamaño de letra para que no se corte en pantallas pequeñas */
+  }
+
+}

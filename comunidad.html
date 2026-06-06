@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- defino la codificación UTF-8 para garantizar la correcta representación de caracteres -->
+  <meta charset="UTF-8">
+  <!-- Configuro el viewport para asegurar la correcta adaptación en dispositivos móviles -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- título que aparecerá en la pestaña del navegador -->
+  <title>Neural & Canvas — Festival de Arte Generativo 2026</title>
+  <!-- enlace de la hoja de estilos -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Cabecera global del sitio. La reutilizo en las 4 páginas -->
+  <header class="cabecera">
+    <!-- Uso un checkbox oculto para gestionar el menú responsive mediante CS -->
+    <input type="checkbox" id="abrir-menu" aria-hidden="true">
+    <nav class="nav-cabecera" aria-label="Navegación principal">
+      <a href="index.html" class="logo">&lt;Neural &amp; Canvas&gt;</a>
+      <!-- Hamburguesa: al principio era un <button>, pero perdía la sincronía con el checkbox al pulsar dos veces seguidas. Pasarlo a <label for> lo arregló y además mejora la accesibilidad -->
+      
+<label for="abrir-menu" class="boton-menu">
+  ☰ <span class="sr-only">Abrir menú</span>
+</label>
+
+      <!-- lista desordenada para mostrar el menú con las otras páginas -->
+      <ul class="menu-nav">
+        <li><a href="index.html" >Inicio</a></li>
+        <li><a href="sobre.html">Sobre el festival</a></li>
+        <li><a href="exposicion.html">Galería interactiva</a></li>
+        <li><a href="comunidad.html" class="activo">Comunidad</a></li>
+      </ul>
+    </nav>
+  </header>
+
+<main>
+  <section class="pagina-comunidad">
+
+    <h1 class="titulo-comunidad">Comunidad</h1>
+
+    <!-- tarjeta de maria -->
+    <article class="tarjeta-miembro">
+      <img
+        src="img/maria.jpg"
+        alt="Foto de Maria, directora artística"
+        class="foto-miembro">
+      <div class="info-miembro">
+        <h2 class="nombre-miembro">Maria</h2>
+        <p class="rol-miembro">Directora artística · Arte generativo</p>
+
+        <!-- fragmento de codigo de maria simulado -->
+        <div class="bloque-codigo">
+<pre>// Generador de partículas — Maria, 2026
+
+function crearParticula(canvas) {
+  var x = Math.random() * canvas.width;
+  var y = Math.random() * canvas.height;
+  var color = "purple";
+
+  return { x: x, y: y, color: color };
+}</pre>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- tarjeta de jose -->
+    <article class="tarjeta-miembro">
+      <img
+        src="img/jose.jpg"
+        alt="Foto de Jose, director técnico"
+        class="foto-miembro"
+      >
+      <div class="info-miembro">
+        <h2 class="nombre-miembro">Jose</h2>
+        <p class="rol-miembro">Director técnico · Live coding</p>
+
+        <!-- fragmento de codigo de jose simulado-->
+        <div class="bloque-codigo">
+<pre>/* Shader GLSL — Jose, 2026 */
+
+void main() {
+  vec2 uv = gl_FragCoord.xy / uResolucion;
+  float onda = sin(uv.x * 12.0 + uTiempo);
+  vec3 color = vec3(uv.x, uv.y * 0.6, 0.8);
+  gl_FragColor = vec4(color, 1.0);
+}</pre>
+        </div>
+
+      </div>
+    </article>
+
+  </section>
+</main>
+
+<footer class="pie-pagina">
+  <p>© 2026 Neural &amp; Canvas</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- defino la codificación UTF-8 para garantizar la correcta representación de caracteres -->
+  <meta charset="UTF-8">
+  <!-- Configuro el viewport para asegurar la correcta adaptación en dispositivos móviles -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- título que aparecerá en la pestaña del navegador -->
+  <title>Neural & Canvas — Festival de Arte Generativo 2026</title>
+  <!-- enlace de la hoja de estilos -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+<!-- cabecera global del sitio. La reutilizo en las 4 páginas -->
+  <header class="cabecera">
+    <!-- Uso un checkbox oculto para gestionar el menú responsive mediante CS -->
+    <input type="checkbox" id="abrir-menu" aria-hidden="true">
+    <nav class="nav-cabecera" aria-label="Navegación principal">
+      <a href="index.html" class="logo">&lt;Neural &amp; Canvas&gt;</a>
+      <!-- Hamburguesa: al principio era un <button>, pero perdía la sincronía con el checkbox al pulsar dos veces seguidas. Pasarlo a <label for> lo arregló y además mejora la accesibilidad -->
+      
+<label for="abrir-menu" class="boton-menu">
+  ☰ <span class="sr-only">Abrir menú</span>
+</label>
+
+      <!-- lista desordenada para mostrar el menú con las otras páginas -->
+      <ul class="menu-nav">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="sobre.html" class="activo">Sobre el festival</a></li>
+        <li><a href="exposicion.html">Galería interactiva</a></li>
+        <li><a href="comunidad.html">Comunidad</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Se implementa una parrilla, sin bootstrap ni otros frameworks, que es de 3x3 con una celda centra que tiene el contenido del título y demás -->
+    <section class="hero-mosaico" aria-label="Presentación del festival">
+
+      <!-- las imágenes las regulo mediante la clase celda-imagen para mantener un tamaño correcto -->
+      <div class="celda-imagen"><img src="img/obra1.jpg" alt="Obra generativa del festival"></div>
+      <div class="celda-imagen"><img src="img/obra1.jpg" alt="Obra generativa del festival"></div>
+      <div class="celda-imagen"><img src="img/obra1.jpg" alt="Obra generativa del festival"></div>
+      <div class="celda-imagen"><img src="img/obra1.jpg" alt="Obra generativa del festival"></div>
+
+      <!-- la celda central contiene el contenido principal y requiere un contenedor interno para lograr centrar el contenido -->
+      <div class="celda-centro">
+        <div>
+          <h1>Neural &amp; Canvas</h1>
+
+          <!-- Texto descriptivo -->
+          <p>Un festival donde el código se vuelve pincel y la IA se convierte en lienzo.</p>
+
+          <a href="#historia" class="boton-principal">Saber más</a>
+        </div>
+      </div>
+
+      <!-- resto de imágenes -->
+      <div class="celda-imagen"><img src="img/obra1.jpg" alt="Obra generativa del festival"></div>
+      <div class="celda-imagen"><img src="img/obra1.jpg" alt="Obra generativa del festival"></div>
+      <div class="celda-imagen"><img src="img/obra1.jpg" alt="Obra generativa del festival"></div>
+      <div class="celda-imagen"><img src="img/obra1.jpg" alt="Obra generativa del festival"></div>
+    </section>
+
+    <!-- Contenedor general que agrupa las secciones informativas del festival -->
+    <div class="contenido-festival">
+
+      <section class="bloque-texto-imagen" id="historia" aria-labelledby="titulo-historia">
+
+        <div class="texto">
+          <h2 id="titulo-historia">Nuestra historia</h2>
+
+          <!-- Se separa el contenido en párrafos para mejorar la legibilidad -->
+          <p>Neural &amp; Canvas nació en 2024 como un pequeño encuentro entre artistas y programadores que querían experimentar con generativo.</p>
+          <p>Hoy es un festival anual que reúne a creadores de todo el mundo en torno al cruce entre arte, código e inteligencia artificial.</p>
+        </div>
+
+        <div class="imagen">
+          <!-- vuelvo a regular la proporción de la imágen -->
+          <img src="img/obra1.jpg" alt="Imagen sobre la historia del festival">
+        </div>
+      </section>
+
+      <!-- con la clase anterior y la clase inviertido lo que hago es invertir el orden para generar variedad en la maquetación -->
+      <section class="bloque-texto-imagen invertido" aria-labelledby="titulo-filosofia">
+
+        <div class="texto">
+          <h2 id="titulo-filosofia">Filosofía</h2>
+
+          <p>Creemos que el código no es solo una herramienta técnica, sino una forma de expresión artística.</p>
+          <p>Por eso nuestro festival está abierto a perfiles muy distintos: desde desarrolladores hasta artistas tradicionales.</p>
+        </div>
+
+        <div class="imagen">
+
+          <img src="img/obra1.jpg" alt="Imagen sobre la filosofía del festival">
+        </div>
+      </section>
+
+      <!-- nueva swección donde, mediante una lista, estructuro de forma semántica los valores del festival -->
+      <section class="bloque-texto-imagen" aria-labelledby="titulo-valores">
+
+        <div class="texto">
+          <h2 id="titulo-valores">Valores</h2>
+
+          <!-- lista desordenada para representar a los personajes ficticios -->
+          <ul class="lista-valores">
+
+            <li class="item-valor">
+              <span class="icono-valor" aria-hidden="true">◆</span>
+              <div>
+                <h3>Creatividad</h3>
+                <p>Fomentamos la experimentación y el riesgo en cada obra.</p>
+              </div>
+            </li>
+
+            <li class="item-valor">
+              <span class="icono-valor" aria-hidden="true">◆</span>
+              <div>
+                <h3>Comunidad</h3>
+                <p>Creamos un espacio abierto, diverso y colaborativo.</p>
+              </div>
+            </li>
+
+            <li class="item-valor">
+              <span class="icono-valor" aria-hidden="true">◆</span>
+              <div>
+                <h3>Innovación</h3>
+                <p>Apostamos por nuevas herramientas, lenguajes y modelos de IA.</p>
+              </div>
+            </li>
+
+          </ul>
+        </div>
+
+        <div class="imagen">
+          <img src="img/obra1.jpg" alt="Imagen sobre los valores del festival">
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="pie-pagina">
+    <p>&copy; 2026 Neural &amp; Canvas</p>
+  </footer>
+
+</body>
+</html>

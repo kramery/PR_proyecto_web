@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- defino la codificación UTF-8 para garantizar la correcta representación de caracteres -->
+  <meta charset="UTF-8">
+  <!-- Configuro el viewport para asegurar la correcta adaptación en dispositivos móviles -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- título que aparecerá en la pestaña del navegador -->
+  <title>Neural & Canvas — Festival de Arte Generativo 2026</title>
+  <!-- enlace de la hoja de estilos -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Cabecera global del sitio. La reutilizo en las 4 páginas -->
+  <header class="cabecera">
+    <!-- Uso un checkbox oculto para gestionar el menú responsive mediante CS -->
+    <input type="checkbox" id="abrir-menu" aria-hidden="true">
+    <nav class="nav-cabecera" aria-label="Navegación principal">
+      <a href="index.html" class="logo">&lt;Neural &amp; Canvas&gt;</a>
+      <!-- Hamburguesa: al principio era un <button>, pero perdía la sincronía con el checkbox al pulsar dos veces seguidas. Pasarlo a <label for> lo arregló y además mejora la accesibilidad -->
+      
+<label for="abrir-menu" class="boton-menu">
+  ☰ <span class="sr-only">Abrir menú</span>
+</label>
+
+      <!-- lista desordenada para mostrar el menú con las otras páginas -->
+      <ul class="menu-nav">
+        <li><a href="index.html" class="activo">Inicio</a></li>
+        <li><a href="sobre.html">Sobre el festival</a></li>
+        <li><a href="exposicion.html">Galería interactiva</a></li>
+        <li><a href="comunidad.html">Comunidad</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <!-- Página de aterrizaje que ocupa toda la altura de la ventana para que sea lo primero que vea el usuario al entrar -->
+    <section class="hero-inicio" aria-labelledby="titulo-hero">
+      <div class="hero-inicio-contenido">
+        <!-- H1 principal de la página. Lo uso solo aquí porque en el resto de secciones bajo a h2 para mantener la jerarquía correcta -->
+        <h1 id="titulo-hero">Cuando la creatividad se encuentra con la IA, el código se convierte en arte</h1>
+        <!-- Frase secundaria estilo "tagline", con tipografía monospace para reforzar la temática del festival -->
+        <p>Haremos del código el pincel</p>
+        <!-- botones; una para la acción principal y otro con borde para la acción secundaria -->
+        <div class="grupo-botones">
+          <a href="#artistas" class="boton-principal">Artistas destacados</a>
+          <a href="exposicion.html" class="boton-borde">Galería interactiva</a>
+        </div>
+      </div>
+    </section>
+    <!-- Sección dividida en dos columnas, una para artistas a la izquierda y galería a la derecha, separadas por una línea vertical -->
+    <!-- en móvil esta sección colapsa a una sola columna que lo gestiono desde el CSS con la media query a 900px -->
+    <section class="seccion-artistas-galeria" id="artistas">
+
+      <div class="columna-artistas">
+        <h2 class="titulo-seccion">Artistas destacados</h2>
+        <div class="lista-artistas">
+          <!-- Tarjeta individual de artista que consiste en una foto circular con el nombre y lo que sería su nombre de usuario en rrss -->
+          <article class="tarjeta-artista">
+            <img src="img/maria.jpg" alt="Foto de Maria, directora artística" class="foto-artista">
+            <div>
+              <p class="nombre-artista">Maria</p>
+              <p class="usuario-artista">@maria_generativa</p>
+            </div>
+          </article>
+          <article class="tarjeta-artista">
+            <img src="img/jose.jpg" alt="Foto de Jose, director técnico" class="foto-artista">
+            <div>
+              <p class="nombre-artista">Jose</p>
+              <p class="usuario-artista">@jose_livecode</p>
+            </div>
+          </article>
+        </div>
+      </div>
+      <!-- Separador vertical decorativo entre las dos columnas. Lo escondo en móvil porque la sección pasa a apilarse -->
+      <div class="separador" aria-hidden="true"></div>
+      <!-- columna derecha que es una mini galería tipo mosaico. La primera imagen ocupa toda la fila superior, las otras dos van debajo en dos columnas -->
+      <div class="columna-galeria">
+        <h2 class="titulo-seccion">Galería interactiva</h2>
+        <div class="galeria-home">
+          <img src="img/obra1.jpg" alt="Obra generativa 1">
+          <img src="img/obra1.jpg" alt="Obra generativa 2">
+          <img src="img/obra1.jpg" alt="Obra generativa 3">
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- Pie de página que es igual en todoas, lo dejo simple porque el footer no era foco del prototipo -->
+  <footer class="pie-pagina">
+    <p>&copy; 2026 Neural &amp; Canvas</p>
+  </footer>
+</body>
+</html>
